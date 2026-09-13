@@ -15,6 +15,7 @@ import type {
   CopilotQuotaState,
   GoogleUltraQuotaState,
   MetaQuotaState,
+  MuseQuotaState,
   PluginQuotaState,
   XaiQuotaState,
 } from '@/types';
@@ -39,6 +40,7 @@ interface QuotaStoreState {
   copilotQuota: Record<string, CopilotQuotaState>;
   googleUltraQuota: Record<string, GoogleUltraQuotaState>;
   metaQuota: Record<string, MetaQuotaState>;
+  museQuota: Record<string, MuseQuotaState>;
   pluginQuota: Record<string, PluginQuotaState>;
   xaiQuota: Record<string, XaiQuotaState>;
   setCodexCreditOverage: (key: string, entry: CodexCreditOverageEntry | undefined) => void;
@@ -81,6 +83,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
   googleUltraQuota: {},
   metaQuota: {},
   pluginQuota: {},
+  museQuota: {},
   xaiQuota: {},
   setCodexCreditOverage: (key, entry) =>
     set((state) => {
@@ -193,6 +196,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
           googleUltraQuota: omitNames(state.googleUltraQuota),
           metaQuota: omitNames(state.metaQuota),
           pluginQuota: omitNames(state.pluginQuota),
+          museQuota: omitNames(state.museQuota),
           xaiQuota: omitNames(state.xaiQuota),
         };
       }
@@ -209,9 +213,9 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
         googleUltraQuota: {},
         metaQuota: {},
         pluginQuota: {},
+        museQuota: {},
         xaiQuota: {},
       };
-    }),
 }));
 
 export const captureQuotaCacheGeneration = (name?: string) => {
