@@ -148,6 +148,7 @@ export function QuotaPage() {
   const googleUltraQuota = useQuotaStore((state) => state.googleUltraQuota);
   const metaQuota = useQuotaStore((state) => state.metaQuota);
   const pluginQuota = useQuotaStore((state) => state.pluginQuota);
+  const museQuota = useQuotaStore((state) => state.museQuota);
   const xaiQuota = useQuotaStore((state) => state.xaiQuota);
 
   const quotaByType = useMemo<Record<QuotaProviderType, Record<string, QuotaCardState>>>(
@@ -162,8 +163,12 @@ export function QuotaPage() {
         'google-ultra': googleUltraQuota,
         meta: metaQuota,
         plugin: pluginQuota,
+        muse: museQuota,
         xai: xaiQuota,
-      }) as unknown as Record<QuotaProviderType, Record<string, QuotaCardState>>,
+        // satisfies (not a cast): adding a provider to QuotaProviderType
+        // without wiring its map here fails type-check instead of crashing
+        // the page at runtime reading [file.name] off undefined.
+      }) satisfies Record<QuotaProviderType, Record<string, QuotaCardState>>,
     [
       antigravityQuota,
       claudeQuota,
@@ -173,6 +178,7 @@ export function QuotaPage() {
       copilotQuota,
       googleUltraQuota,
       metaQuota,
+      museQuota,
       pluginQuota,
       xaiQuota,
     ]
