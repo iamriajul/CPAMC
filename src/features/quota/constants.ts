@@ -12,7 +12,6 @@ export const QUOTA_TAB_ORDER: readonly QuotaProviderType[] = [
   'meta',
   'google-ultra',
   'plugin',
-  'muse',
   'opencode',
   'zai',
 ];
