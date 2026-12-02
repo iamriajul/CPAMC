@@ -2,9 +2,10 @@
 
 This fork keeps a rebase queue shape: `main` is an upstream release tag plus
 one commit per fork change, with no merge commits of our own. Two GitHub
-rulesets target the default branch. `general-practices` requires a pull request
-(so a direct push is refused), linear history (so a merge commit is refused)
-and the `pullfrog-approval` check. `strict-pullfrog-approval` requires
+rulesets target the default branch. `general-practices` has a pull-request rule
+(it refuses a direct push; the queue never lands through a pull request, see
+"Verify, then land" below), a linear-history rule (it refuses a merge commit)
+and a required `pullfrog-approval` check. `strict-pullfrog-approval` requires
 `pullfrog-approval`. Neither ruleset has a force-push rule, so the landing push
 below needs both temporarily disabled. Note the upstream tag itself may contain
 merge commits from upstream's own dev branch (e.g. `aba373a` inside v1.23.1). A sync
